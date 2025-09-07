@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Store Premium - Just Do It</title>
+    <meta name="description" content="Loja premium Nike com os melhores tênis e roupas esportivas">
+    <meta name="keywords" content="Nike, tênis, roupas esportivas, Air Force 1, Air Max">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #111111;
+            --secondary-gray: #757575;
+            --accent-orange: #ff6b35;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-accent: linear-gradient(45deg, #ff6b35, #f7931e);
+            --gradient-dark: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #111111 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--primary-black);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Particle Background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        /* Glassmorphism Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17, 17, 17, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .header.scrolled {
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(30px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-top {
+            background: var(--gradient-accent);
+            padding: 8px 0;
+            font-size: 12px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 500;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo::after {
+            content: '✓';
+            color: var(--accent-orange);
+            font-size: 32px;
+            transform: scaleX(-1);
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 10px var(--accent-orange));
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotateY(10deg);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .logo:hover::after {
+            transform: scaleX(-1) rotate(360deg) scale(1.2);
+            filter: drop-shadow(0 0 20px var(--accent-orange));
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 12px 20px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent);
+            transition: left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: -1;
+        }
+
+        .nav-item:hover::before {
+            left: 0;
+        }
+
+        .nav-item:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .search-cart {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            width: 200px;
+            padding: 12px 50px 12px 20px;
+            border: 2px solid transparent;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            font-size: 14px;
+            color: #ffffff;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            width: 280px;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-orange);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .search-icon:hover {
+            transform: translateY(-50%) scale(1.2) rotate(10deg);
+            color: #ffffff;
+        }
+
+        .cart-btn {
+            background: var(--gradient-accent);
+            border: none;
+            padding: 12px 16px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cart-btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.1) rotateZ(10deg);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* 3D Hero Section */
+        .hero {
+            height: 100vh;
+            background: var(--gradient-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+            animation: pulseGradient 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGradient {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            padding: 0 48px;
+        }
+
+        .hero-title {
+            font-size: clamp(60px, 8vw, 120px);
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffffff, var(--accent-orange), #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite alternate, 
+                       titleFloat 6s ease-in-out infinite;
+            margin-bottom: 24px;
+            letter-spacing: -3px;
+            text-shadow: 0 0 50px rgba(255, 107, 53, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(5deg); }
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 48px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.5s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            padding: 18px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--accent-orange);
+            color: #ffffff;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 48px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Advanced Product Sections */
+        .products-section {
+            padding: 120px 0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .products-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-orange), transparent);
+            animation: lineExpand 2s ease-out;
+        }
+
+        @keyframes lineExpand {
+            from { width: 0; }
+            to { width: 60%; }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, var(--accent-orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .section-title:hover {
+            transform: translateX(20px) scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.3));
+        }
+
+        .view-all {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .view-all:hover {
+            background: var(--gradient-accent);
+            transform: translateX(10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Revolutionary Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            perspective: 1000px;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg);
+            transform-style: preserve-3d;
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(102, 126, 234, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3),
+                        0 0 50px rgba(255, 107, 53, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(0.9);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gradient-accent);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .product-info {
+            padding: 30px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--accent-orange);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-name {
+            color: var(--accent-orange);
+            transform: translateX(5px);
+        }
+
+        .product-colors {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 24px;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .buy-button {
+            flex: 1;
+            background: var(--gradient-accent);
+            color: #ffffff;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .buy-button:hover::before {
+            left: 100%;
+        }
+
+        .buy-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .wishlist-btn {
+            width: 52px;
+            height: 52px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .wishlist-btn:hover {
+            background: var(--accent-orange);
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn.active {
+            background: var(--accent-orange);
+            color: #ffffff;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(102, 126, 234, 0.05));
+            border-radius: 40px;
+            margin: 80px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(var(--accent-orange), transparent, var(--accent-orange));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            animation: rotate 4s linear infinite;
+        }
+
+        .category-card:hover::before {
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.2) rotateY(180deg);
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .category-card:hover .category-name {
+            color: var(--accent-orange);
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: var(--gradient-dark);
+            padding: 80px 0 40px;
+            margin-top: 120px;
+            position: relative;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            animation: footerGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes footerGlow {
+            0% { opacity: 0.5; box-shadow: 0 0 10px var(--accent-orange); }
+            100% { opacity: 1; box-shadow: 0 0 30px var(--accent-orange); }
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-links li:hover {
+            transform: translateX(10px);
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        /* Enhanced Notifications */
+        .notification {
+            position: fixed;
+            top: 120px;
+            right: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left-color: #10c44c;
+        }
+
+        .notification.error {
+            border-left-color: #ff4757;
+        }
+
+        /* Loading States */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--accent-orange);
+            color: #ffffff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Focus States */
+        *:focus {
+            outline: 2px solid var(--accent-orange);
+            outline-offset: 2px;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 1024px) {
+            .header-main, .container {
+                padding: 0 24px;
+            }
+
+            .nav-menu {
+                gap: 32px;
+            }
+
+            .hero-title {
+                font-size: clamp(48px, 8vw, 80px);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                padding: 16px 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: #ffffff;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .hero {
+                height: 80vh;
+            }
+
+            .hero-title {
+                font-size: clamp(36px, 10vw, 60px);
+                margin-bottom: 16px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+                margin-bottom: 32px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: clamp(28px, 8vw, 48px);
+            }
+
+            .notification {
+                right: 16px;
+                left: 16px;
+                transform: translateY(-100px);
+            }
+
+            .notification.show {
+                transform: translateY(0);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-main, .container {
+                padding: 0 16px;
+            }
+
+            .search-input {
+                width: 150px;
+            }
+
+            .search-input:focus {
+                width: 200px;
+            }
+
+            .hero-content {
+                padding: 0 16px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-black: #000000;
+                --accent-orange: #ff8c00;
+                --glass-bg: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hero-title {
+                animation: none;
+            }
+
+            .product-card:hover {
+                transform: none;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: light) {
+            /* Users who prefer light mode will still see dark theme for this premium experience */
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para conteúdo principal</a>
+    
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Enhanced Header -->
+    <header class="header" role="banner">
+        <div class="header-top" role="complementary">
+            <span>🚀 Frete grátis para pedidos acima de R$ 199 | 🔄 Devolução gratuita em 30 dias | ⚡ Entrega express disponível</span>
+        </div>
+        <div class="header-main">
+            <a href="#" class="logo" aria-label="Nike Store - Página inicial">
+                <span>NIKE</span>
+                <span class="sr-only">Just Do It</span>
+            </a>
+            <nav class="nav-menu" role="navigation" aria-label="Menu principal">
+                <a href="#novidades" class="nav-item">Novidades</a>
+                <a href="#masculino" class="nav-item">Masculino</a>
+                <a href="#feminino" class="nav-item">Feminino</a>
+                <a href="#infantil" class="nav-item">Infantil</a>
+                <a href="#ofertas" class="nav-item">Ofertas</a>
+                <a href="#categories" class="nav-item">Categorias</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu mobile" style="display: none;">
+                ☰
+            </button>
+            <div class="search-cart">
+                <div class="search-box" role="search">
+                    <label for="search-input" class="sr-only">Buscar produtos</label>
+                    <input type="search" id="search-input" class="search-input" placeholder="Buscar produtos..." aria-describedby="search-help">
+                    <button class="search-icon" type="submit" aria-label="Executar busca">🔍</button>
+                    <div id="search-help" class="sr-only">Digite o nome do produto que você está procurando</div>
+                </div>
+                <button class="cart-btn" aria-label="Carrinho de compras (0 itens)">
+                    🛒
+                    <span class="sr-only">0 itens no carrinho</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Revolutionary Hero Section -->
+    <section class="hero" role="banner" aria-labelledby="hero-title">
+        <div class="hero-content">
+            <h1 id="hero-title" class="hero-title">
+                JUST DO IT
+            </h1>
+            <p class="hero-subtitle">
+                Descubra uma nova dimensão do esporte com tecnologia de ponta, design revolucionário e performance incomparável
+            </p>
+            <div class="cta-buttons">
+                <button class="cta-button" onclick="scrollToSection('products')">
+                    Explorar Coleção
+                </button>
+                <button class="cta-button secondary" onclick="scrollToSection('categories')">
+                    Ver Categorias
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content" class="container">
+        <!-- Premium Sneakers Section -->
+        <section id="products" class="products-section fade-in" aria-labelledby="sneakers-title">
+            <div class="section-header">
+                <h2 id="sneakers-title" class="section-title">Tênis Premium</h2>
+                <a href="#" class="view-all" aria-label="Ver todos os tênis">
+                    Ver Tudo
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+            <div class="products-grid" role="grid">
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/01113751A11.jpg" alt="Nike Air Force 1 - Tênis clássico branco" loading="lazy">
+                    </div>
+                    <div class="product-badge" role="status" aria-label="Produto clássico">Clássico</div>
+                    <div class="product-info">
+                        <p class="product-category">Tênis Casual</p>
+                        <h3 class="product-name">Nike Air Force 1 '07</h3>
+                        <p class="product-colors">12 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 759,99">R$ 759,99</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Air Force 1" data-price="759,99" aria-describedby="btn-help-1">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                        <div id="btn-help-1" class="sr-only">Adiciona o produto ao carrinho de compras</div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/0163490MA1.jpg" alt="Nike Air Max 270 - Tênis esportivo moderno" loading="lazy">
+                    </div>
+                    <div class="product-badge" role="status" aria-label="Produto novo">Novo</div>
+                    <div class="product-info">
+                        <p class="product-category">Tênis Lifestyle</p>
+                        <h3 class="product-name">Nike Air Max 270</h3>
+                        <p class="product-colors">8 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 549,90">R$ 549,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Air Max 270" data-price="549.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/006667IDA6.jpg" alt="Nike React Element - Tênis de corrida tecnológico" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Tênis Running</p>
+                        <h3 class="product-name">Nike React Element 55</h3>
+                        <p class="product-colors">6 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 459,90">R$ 459,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="React Element 55" data-price="459.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/0113547WA8.jpg" alt="Nike Zoom Pegasus - Tênis profissional para corrida" loading="lazy">
+                    </div>
+                    <div class="product-badge" role="status" aria-label="Mais vendido">Bestseller</div>
+                    <div class="product-info">
+                        <p class="product-category">Tênis Running</p>
+                        <h3 class="product-name">Nike Zoom Pegasus 38</h3>
+                        <p class="product-colors">10 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 499,90">R$ 499,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Zoom Pegasus 38" data-price="499.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/02549551A8.jpg" alt="Nike Air Jordan 1 - Tênis de basquete icônico" loading="lazy">
+                    </div>
+                    <div class="product-badge" role="status" aria-label="Edição limitada">Limitado</div>
+                    <div class="product-info">
+                        <p class="product-category">Tênis Basketball</p>
+                        <h3 class="product-name">Nike Air Jordan 1 Retro High</h3>
+                        <p class="product-colors">5 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 899,90">R$ 899,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Air Jordan 1" data-price="899.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/017075IDA10.jpg" alt="Nike Dunk Low - Tênis urbano versátil" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Tênis Casual</p>
+                        <h3 class="product-name">Nike Dunk Low</h3>
+                        <p class="product-colors">15 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 449,90">R$ 449,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Dunk Low" data-price="449.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="categories-section fade-in" aria-labelledby="categories-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="categories-title" class="section-title">Categorias</h2>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 18px; max-width: 500px;">Explore nossa ampla gama de produtos esportivos para todas as modalidades</p>
+                </div>
+                <div class="categories-grid" role="grid">
+                    <div class="category-card" role="gridcell" tabindex="0" data-category="running">
+                        <div class="category-icon" aria-hidden="true">🏃‍♂️</div>
+                        <h3 class="category-name">Corrida</h3>
+                    </div>
+                    <div class="category-card" role="gridcell" tabindex="0" data-category="basketball">
+                        <div class="category-icon" aria-hidden="true">🏀</div>
+                        <h3 class="category-name">Basquete</h3>
+                    </div>
+                    <div class="category-card" role="gridcell" tabindex="0" data-category="football">
+                        <div class="category-icon" aria-hidden="true">⚽</div>
+                        <h3 class="category-name">Futebol</h3>
+                    </div>
+                    <div class="category-card" role="gridcell" tabindex="0" data-category="training">
+                        <div class="category-icon" aria-hidden="true">💪</div>
+                        <h3 class="category-name">Training</h3>
+                    </div>
+                    <div class="category-card" role="gridcell" tabindex="0" data-category="lifestyle">
+                        <div class="category-icon" aria-hidden="true">👟</div>
+                        <h3 class="category-name">Lifestyle</h3>
+                    </div>
+                    <div class="category-card" role="gridcell" tabindex="0" data-category="skateboard">
+                        <div class="category-icon" aria-hidden="true">🛹</div>
+                        <h3 class="category-name">Skate</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apparel Section -->
+        <section class="products-section fade-in" aria-labelledby="apparel-title">
+            <div class="section-header">
+                <h2 id="apparel-title" class="section-title">Roupas Esportivas</h2>
+                <a href="#" class="view-all" aria-label="Ver todas as roupas">
+                    Ver Tudo
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+            <div class="products-grid" role="grid">
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/768x768/007226IDA4.jpg" alt="Nike Dri-FIT - Camiseta esportiva tecnológica" loading="lazy">
+                    </div>
+                    <div class="product-badge" role="status" aria-label="Produto novo">Novo</div>
+                    <div class="product-info">
+                        <p class="product-category">Camiseta</p>
+                        <h3 class="product-name">Nike Dri-FIT Classic</h3>
+                        <p class="product-colors">8 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 89,90">R$ 89,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Dri-FIT Classic" data-price="89.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgcentauro-a.akamaihd.net/480x480/99545502A6.jpg" alt="Nike Sportswear - Moletom casual confortável" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Moletom</p>
+                        <h3 class="product-name">Nike Sportswear Club Fleece</h3>
+                        <p class="product-colors">6 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 270,74">R$ 270,74</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Sportswear Fleece" data-price="270.74">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card fade-in" role="gridcell" tabindex="0">
+                    <div class="product-image">
+                        <img src="https://imgnike-a.akamaihd.net/360x360/059738IEA1.jpg" alt="Nike Tech Fleece - Moletom premium tecnológico" loading="lazy">
+                    </div>
+                    <div class="product-badge" role="status" aria-label="Mais vendido">Bestseller</div>
+                    <div class="product-info">
+                        <p class="product-category">Moletom Premium</p>
+                        <h3 class="product-name">Nike Tech Fleece</h3>
+                        <p class="product-colors">4 cores disponíveis</p>
+                        <p class="product-price" aria-label="Preço: R$ 899,90">R$ 899,90</p>
+                        <div class="product-actions">
+                            <button class="buy-button" data-product="Tech Fleece" data-price="899.90">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritos">
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Produtos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#sneakers">Tênis</a></li>
+                        <li><a href="#apparel">Roupas</a></li>
+                        <li><a href="#accessories">Acessórios</a></li>
+                        <li><a href="#new">Novidades</a></li>
+                        <li><a href="#sale">Ofertas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Esportes</h3>
+                    <ul class="footer-links">
+                        <li><a href="#running">Corrida</a></li>
+                        <li><a href="#football">Futebol</a></li>
+                        <li><a href="#basketball">Basquete</a></li>
+                        <li><a href="#training">Training</a></li>
+                        <li><a href="#skateboard">Skateboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Suporte</h3>
+                    <ul class="footer-links">
+                        <li><a href="#help">Atendimento</a></li>
+                        <li><a href="#returns">Devolução</a></li>
+                        <li><a href="#shipping">Entrega</a></li>
+                        <li><a href="#size-guide">Guia de Tamanhos</a></li>
+                        <li><a href="#privacy">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Empresa</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">Sobre a Nike</a></li>
+                        <li><a href="#news">Notícias</a></li>
+                        <li><a href="#careers">Carreiras</a></li>
+                        <li><a href="#investors">Investidores</a></li>
+                        <li><a href="#sustainability">Sustentabilidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nike Store Premium. Todos os direitos reservados. | Desenvolvido com ❤️ para atletas e sonhadores.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Advanced Nike Store Experience Engine
+        class PremiumNikeStore {
+            constructor() {
+                this.cart = [];
+                this.wishlist = [];
+                this.particles = [];
+                this.init();
+            }
+
+            init() {
+                this.setupParticles();
+                this.setupIntersectionObserver();
+                this.setupInteractivity();
+                this.setupAccessibility();
+                this.setupSearch();
+                this.setupCart();
+                this.setupAnimations();
+                this.setupPerformanceOptimizations();
+            }
+
+            // Particle System
+            setupParticles() {
+                const canvas = document.getElementById('particles-canvas');
+                const ctx = canvas.getContext('2d');
+                
+                const resizeCanvas = () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                };
+                
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                // Create particles
+                for (let i = 0; i < 150; i++) {
+                    this.particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 3 + 1,
+                        speedX: (Math.random() - 0.5) * 2,
+                        speedY: (Math.random() - 0.5) * 2,
+                        opacity: Math.random() * 0.5 + 0.2,
+                        color: Math.random() > 0.5 ? '#ff6b35' : '#667eea'
+                    });
+                }
+
+                const animateParticles = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    this.particles.forEach(particle => {
+                        particle.x += particle.speedX;
+                        particle.y += particle.speedY;
+                        
+                        if (particle.x < 0 || particle.x > canvas.width) particle.speedX *= -1;
+                        if (particle.y < 0 || particle.y > canvas.height) particle.speedY *= -1;
+                        
+                        ctx.beginPath();
+                        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        ctx.fillStyle = `${particle.color}${Math.floor(particle.opacity * 255).toString(16).padStart(2, '0')}`;
+                        ctx.fill();
+                    });
+                    
+                    requestAnimationFrame(animateParticles);
+                };
+                
+                animateParticles();
+            }
+
+            // Advanced Intersection Observer
+            setupIntersectionObserver() {
+                const observerOptions = {
+                    threshold: [0.1, 0.3, 0.5, 0.7],
+                    rootMargin: '0px 0px -100px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, index) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.classList.add('visible');
+                                this.triggerElementAnimation(entry.target);
+                            }, index * 100);
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.fade-in, .product-card, .products-section, .category-card').forEach((el) => {
+                    observer.observe(el);
+                });
+            }
+
+            triggerElementAnimation(element) {
+                if (element.classList.contains('product-card')) {
+                    element.style.animationDelay = `${Math.random() * 0.5}s`;
+                }
+            }
+
+            // Enhanced Interactivity
+            setupInteractivity() {
+                // Header scroll effect
+                window.addEventListener('scroll', () => {
+                    const header = document.querySelector('.header');
+                    if (window.scrollY > 100) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                });
+
+                // Product card interactions
+                document.querySelectorAll('.product-card').forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        this.animateProductCard(card, true);
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        this.animateProductCard(card, false);
+                    });
+
+                    card.addEventListener('click', (e) => {
+                        if (!e.target.closest('.buy-button') && !e.target.closest('.wishlist-btn')) {
+                            this.showProductDetails(card);
+                        }
+                    });
+                });
+
+                // Category interactions
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const category = card.dataset.category;
+                        this.filterByCategory(category);
+                        this.showNotification(`Filtrando produtos de ${card.querySelector('.category-name').textContent}`, 'info');
+                    });
+                });
+
+                // Buy button interactions
+                document.querySelectorAll('.buy-button').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.addToCart(button);
+                    });
+                });
+
+                // Wishlist button interactions
+                document.querySelectorAll('.wishlist-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.toggleWishlist(button);
+                    });
+                });
+
+                // Smooth scrolling for navigation
+                document.querySelectorAll('a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const target = document.querySelector(link.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            animateProductCard(card, isEntering) {
+                const img = card.querySelector('.product-image img');
+                const info = card.querySelector('.product-info');
+                const badge = card.querySelector('.product-badge');
+
+                if (isEntering) {
+                    card.style.transform = 'translateY(-20px) rotateX(5deg) rotateY(5deg) scale(1.02)';
+                    if (img) img.style.transform = 'scale(1.1) rotate(2deg)';
+                    if (info) info.style.transform = 'translateY(-5px)';
+                    if (badge) badge.style.transform = 'scale(1.1) rotate(-5deg)';
+                } else {
+                    card.style.transform = '';
+                    if (img) img.style.transform = '';
+                    if (info) info.style.transform = '';
+                    if (badge) badge.style.transform = '';
+                }
+            }
+
+            // Enhanced Search System
+            setupSearch() {
+                const searchInput = document.getElementById('search-input');
+                const searchIcon = document.querySelector('.search-icon');
+                let searchTimeout;
+
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        clearTimeout(searchTimeout);
+                        searchTimeout = setTimeout(() => {
+                            this.performSearch(e.target.value);
+                        }, 300);
+                    });
+
+                    searchInput.addEventListener('focus', () => {
+                        searchIcon.textContent = '✕';
+                        this.showSearchSuggestions();
+                    });
+
+                    searchInput.addEventListener('blur', () => {
+                        setTimeout(() => {
+                            if (!searchInput.value) {
+                                searchIcon.textContent = '🔍';
+                            }
+                            this.hideSearchSuggestions();
+                        }, 200);
+                    });
+
+                    searchInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            this.performSearch(searchInput.value);
+                        }
+                        if (e.key === 'Escape') {
+                            searchInput.blur();
+                        }
+                    });
+                }
+
+                if (searchIcon) {
+                    searchIcon.addEventListener('click', () => {
+                        if (searchIcon.textContent === '✕') {
+                            searchInput.value = '';
+                            searchInput.focus();
+                            this.clearSearch();
+                        } else {
+                            this.performSearch(searchInput.value);
+                        }
+                    });
+                }
+            }
+
+            performSearch(query) {
+                if (!query.trim()) {
+                    this.clearSearch();
+                    return;
+                }
+
+                const products = document.querySelectorAll('.product-card');
+                let visibleCount = 0;
+
+                products.forEach(product => {
+                    const name = product.querySelector('.product-name').textContent.toLowerCase();
+                    const category = product.querySelector('.product-category').textContent.toLowerCase();
+                    
+                    if (name.includes(query.toLowerCase()) || category.includes(query.toLowerCase())) {
+                        product.style.display = 'block';
+                        product.style.opacity = '1';
+                        product.style.transform = 'translateY(0)';
+                        visibleCount++;
+                    } else {
+                        product.style.opacity = '0';
+                        product.style.transform = 'translateY(-20px)';
+                        setTimeout(() => {
+                            product.style.display = 'none';
+                        }, 300);
+                    }
+                });
+
+                this.showNotification(`${visibleCount} produto(s) encontrado(s) para "${query}"`, 'info');
+            }
+
+            clearSearch() {
+                const products = document.querySelectorAll('.product-card');
+                products.forEach(product => {
+                    product.style.display = 'block';
+                    product.style.opacity = '1';
+                    product.style.transform = 'translateY(0)';
+                });
+            }
+
+            showSearchSuggestions() {
+                // Implementar sugestões de busca se necessário
+            }
+
+            hideSearchSuggestions() {
+                // Esconder sugestões de busca se necessário
+            }
+
+            // Advanced Cart System
+            setupCart() {
+                const cartBtn = document.querySelector('.cart-btn');
+                if (cartBtn) {
+                    cartBtn.addEventListener('click', () => {
+                        this.showCartModal();
+                    });
+                }
+            }
+
+            addToCart(button) {
+                const productCard = button.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                const productPrice = button.dataset.price;
+                const productImage = productCard.querySelector('.product-image img').src;
+
+                // Add loading state
+                button.classList.add('loading');
+                button.textContent = 'Adicionando...';
+                button.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    const product = {
+                        id: Date.now(),
+                        name: productName,
+                        price: parseFloat(productPrice),
+                        image: productImage,
+                        quantity: 1
+                    };
+
+                    this.cart.push(product);
+                    this.updateCartUI();
+
+                    button.classList.remove('loading');
+                    button.classList.add('success');
+                    button.textContent = '✓ Adicionado';
+                    button.style.background = '#10c44c';
+
+                    this.showNotification(`${productName} adicionado ao carrinho!`, 'success');
+
+                    setTimeout(() => {
+                        button.textContent = 'Adicionar ao Carrinho';
+                        button.classList.remove('success');
+                        button.style.background = '';
+                        button.disabled = false;
+                    }, 2000);
+                }, 1000);
+            }
+
+            toggleWishlist(button) {
+                const productCard = button.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                
+                button.classList.toggle('active');
+                
+                if (button.classList.contains('active')) {
+                    button.style.color = '#ff6b35';
+                    this.showNotification(`${productName} adicionado aos favoritos!`, 'success');
+                } else {
+                    button.style.color = '';
+                    this.showNotification(`${productName} removido dos favoritos!`, 'info');
+                }
+            }
+
+            updateCartUI() {
+                const cartBtn = document.querySelector('.cart-btn');
+                const cartCount = this.cart.length;
+                
+                if (cartBtn) {
+                    cartBtn.innerHTML = `🛒 <span class="sr-only">${cartCount} itens no carrinho</span>`;
+                    if (cartCount > 0) {
+                        cartBtn.style.background = 'var(--gradient-accent)';
+                        cartBtn.setAttribute('aria-label', `Carrinho de compras (${cartCount} itens)`);
+                    }
+                }
+            }
+
+            showCartModal() {
+                if (this.cart.length === 0) {
+                    this.showNotification('Seu carrinho está vazio', 'info');
+                    return;
+                }
+
+                // Implementar modal do carrinho
+                const total = this.cart.reduce((sum, item) => sum + item.price, 0);
+                this.showNotification(`Carrinho: ${this.cart.length} itens - Total: R$ ${total.toFixed(2)}`, 'info');
+            }
+
+            // Filter System
+            filterByCategory(category) {
+                const products = document.querySelectorAll('.product-card');
+                
+                products.forEach(product => {
+                    const productCategory = product.querySelector('.product-category').textContent.toLowerCase();
+                    
+                    if (category === 'all' || productCategory.includes(this.getCategoryMapping(category))) {
+                        product.style.display = 'block';
+                        product.style.opacity = '1';
+                        product.style.transform = 'translateY(0)';
+                    } else {
+                        product.style.opacity = '0';
+                        product.style.transform = 'translateY(-20px)';
+                        setTimeout(() => {
+                            product.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+
+            getCategoryMapping(category) {
+                const mappings = {
+                    'running': 'running',
+                    'basketball': 'basketball',
+                    'football': 'casual',
+                    'training': 'training',
+                    'lifestyle': 'lifestyle',
+                    'skateboard': 'casual'
+                };
+                return mappings[category] || category;
+            }
+
+            // Accessibility Features
+            setupAccessibility() {
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Tab') {
+                        document.body.classList.add('keyboard-navigation');
+                    }
+                });
+
+                document.addEventListener('mousedown', () => {
+                    document.body.classList.remove('keyboard-navigation');
+                });
+
+                // ARIA live regions
+                const liveRegion = document.createElement('div');
+                liveRegion.setAttribute('aria-live', 'polite');
+                liveRegion.setAttribute('aria-atomic', 'true');
+                liveRegion.className = 'sr-only';
+                liveRegion.id = 'live-region';
+                document.body.appendChild(liveRegion);
+
+                // Enhanced focus management
+                document.querySelectorAll('.product-card, .category-card').forEach(card => {
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            card.click();
+                        }
+                    });
+                });
+            }
+
+            // Animation System
+            setupAnimations() {
+                // Stagger animations for product grids
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const staggerObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && entry.target.classList.contains('products-grid')) {
+                            const cards = entry.target.querySelectorAll('.product-card');
+                            cards.forEach((card, index) => {
+                                setTimeout(() => {
+                                    card.classList.add('visible');
+                                }, index * 100);
+                            });
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.products-grid').forEach(grid => {
+                    staggerObserver.observe(grid);
+                });
+            }
+
+            // Performance Optimizations
+            setupPerformanceOptimizations() {
+                // Lazy loading for images
+                const imageObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.dataset.src || img.src;
+                            img.classList.remove('lazy');
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                    imageObserver.observe(img);
+                });
+
+                // Throttle scroll events
+                let scrollTimeout;
+                const originalScrollHandler = window.onscroll;
+                
+                window.addEventListener('scroll', () => {
+                    if (scrollTimeout) return;
+                    
+                    scrollTimeout = setTimeout(() => {
+                        if (originalScrollHandler) originalScrollHandler();
+                        scrollTimeout = null;
+                    }, 16);
+                });
+            }
+
+            // Product Details Modal
+            showProductDetails(productCard) {
+                const productName = productCard.querySelector('.product-name').textContent;
+                const productPrice = productCard.querySelector('.product-price').textContent;
+                const productImage = productCard.querySelector('.product-image img').src;
+                
+                // Create modal (simplified version)
+                this.showNotification(`Visualizando detalhes: ${productName} - ${productPrice}`, 'info');
+            }
+
+            // Enhanced Notification System
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                notification.setAttribute('role', 'status');
+                notification.setAttribute('aria-live', 'polite');
+                
+                // Add close button
+                const closeBtn = document.createElement('button');
+                closeBtn.innerHTML = '✕';
+                closeBtn.className = 'notification-close';
+                closeBtn.style.cssText = `
+                    background: none;
+                    border: none;
+                    color: inherit;
+                    float: right;
+                    font-size: 16px;
+                    cursor: pointer;
+                    padding: 0 0 0 10px;
+                `;
+                closeBtn.addEventListener('click', () => {
+                    this.hideNotification(notification);
+                });
+                
+                notification.appendChild(closeBtn);
+                document.body.appendChild(notification);
+
+                // Update live region for screen readers
+                const liveRegion = document.getElementById('live-region');
+                if (liveRegion) {
+                    liveRegion.textContent = message;
+                }
+
+                requestAnimationFrame(() => {
+                    notification.classList.add('show');
+                });
+
+                setTimeout(() => {
+                    this.hideNotification(notification);
+                }, 5000);
+            }
+
+            hideNotification(notification) {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 400);
+            }
+        }
+
+        // Global utility functions
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Initialize the premium Nike store experience
+        document.addEventListener('DOMContentLoaded', () => {
+            window.nikeStore = new PremiumNikeStore();
+            
+            // Add welcome message
+            setTimeout(() => {
+                window.nikeStore.showNotification('🏃‍♂️ Bem-vindo à Nike Store Premium! Explore nossa coleção exclusiva.', 'success');
+            }, 1000);
+        });
+
+        // Service Worker for offline functionality (if needed)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+
+        // Add some advanced CSS animations via JavaScript
+        const style = document.createElement('style');
+        style.textContent = `
+            .keyboard-navigation *:focus {
+                outline: 3px solid var(--accent-orange) !important;
+                outline-offset: 2px !important;
+            }
+            
+            .notification-close:hover {
+                transform: scale(1.2);
+            }
+            
+            @keyframes productCardEntry {
+                0% {
+                    opacity: 0;
+                    transform: translateY(50px) rotateX(10deg);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) rotateX(0deg);
+                }
+            }
+            
+            .product-card.visible {
+                animation: productCardEntry 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            
+            .category-card:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+            }
+            
+            .hero::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="20" r="0.3" fill="rgba(255,107,53,0.1)"/><circle cx="40" cy="80" r="0.4" fill="rgba(102,126,234,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+                opacity: 0.3;
+                pointer-events: none;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
